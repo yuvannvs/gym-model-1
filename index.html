@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON FORGE | Legend Driven Fitness</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Scroll Reveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark-gray: #151515;
+            --accent-red: #ff2c2c;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .heading-font {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-red);
+            border-radius: 10px;
+        }
+
+        /* Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(0deg, rgba(10,10,10,1) 0%, rgba(10,10,10,0.2) 50%, rgba(10,10,10,0.8) 100%);
+        }
+
+        /* Card Glassmorphism */
+        .glass-card {
+            background: rgba(21, 21, 21, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation Animation */
+        .nav-scrolled {
+            background: rgba(0,0,0,0.95) !important;
+            height: 80px !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* WhatsApp Floating Action */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="#" class="whatsapp-float" aria-label="Contact on WhatsApp">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed w-full z-50 transition-all duration-500 h-24 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl font-bold heading-font tracking-tighter italic">
+                        <span class="text-white">IRON</span><span class="text-[#ff2c2c]">FORGE</span>
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-10 text-sm font-semibold uppercase tracking-widest">
+                    <a href="#home" class="hover:text-[#ff2c2c] transition-colors">Home</a>
+                    <a href="#trainers" class="hover:text-[#ff2c2c] transition-colors">Trainers</a>
+                    <a href="#membership" class="hover:text-[#ff2c2c] transition-colors">Pricing</a>
+                    <a href="#contact" class="px-8 py-3 bg-[#ff2c2c] text-white rounded-sm hover:bg-red-700 transition-all">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <i data-lucide="menu" class="w-8 h-8 cursor-pointer text-white"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="images/hero.jpg">
+                 class="w-full h-full object-cover" alt="Gym Background">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl">
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold mb-6 leading-none reveal-hero">
+                Transform Your Body. <br/>
+                <span class="text-[#ff2c2c] italic">Forge Your Will.</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto font-light">
+                Train under the legends. Master your physique with world-class equipment and programs.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#membership" class="w-full sm:w-auto px-12 py-5 bg-[#ff2c2c] text-white font-bold uppercase tracking-[0.2em] hover:scale-105 transition-transform text-center">
+                    Get Started
+                </a>
+                <a href="#trainers" class="w-full sm:w-auto px-12 py-5 border-2 border-white/30 text-white font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all text-center">
+                    View Trainers
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="py-32 px-6 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6">Elite <span class="text-[#ff2c2c]">Legends</span></h2>
+                <div class="h-1.5 w-24 bg-[#ff2c2c] mx-auto mb-4"></div>
+                <p class="text-gray-400">Learn from the greatest of all time.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Trainer 1: CBUM -->
+                <div class="group relative overflow-hidden rounded-2xl glass-card">
+                    <div class="h-[500px] overflow-hidden">
+                        <img src="images/cbum.jpg"> alt="Chris Bumstead" class="w-full h-full object-cover transition-transform group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&q=80&w=800'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold">Chris Bumstead</h3>
+                        <p class="text-[#ff2c2c] uppercase text-xs tracking-widest">Classic Physique Elite</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 2: The Rock -->
+                <div class="group relative overflow-hidden rounded-2xl glass-card lg:scale-110 z-10 border-red-600/50 shadow-2xl">
+                    <div class="h-[500px] overflow-hidden">
+                        <img src="images/rock.jpg"> alt="Dwayne Johnson" class="w-full h-full object-cover transition-transform group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&q=80&w=800'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold">Dwayne Johnson</h3>
+                        <p class="text-[#ff2c2c] uppercase text-xs tracking-widest">Master Motivator</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 3: Ronnie Coleman -->
+                <div class="group relative overflow-hidden rounded-2xl glass-card">
+                    <div class="h-[500px] overflow-hidden">
+                        <img src="images/ronnie.jpg"> alt="Ronnie Coleman" class="w-full h-full object-cover transition-transform group-hover:scale-110" onerror="this.src='https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&q=80&w=800'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <h3 class="text-2xl font-bold">Ronnie Coleman</h3>
+                        <p class="text-[#ff2c2c] uppercase text-xs tracking-widest">The GOAT of Strength</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Section -->
+    <section class="py-32 px-6 bg-[#111]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold mb-6">Transformation <span class="text-[#ff2c2c]">Success</span></h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="rounded-3xl overflow-hidden shadow-2xl border-2 border-white/10 aspect-video bg-zinc-900">
+                    <!-- Updated with the URL you provided -->
+                    <img src="images/transformation.jpg"> CDeYGUwOFclass="w-full h-full object-cover" alt="Transformation Result" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <!-- Fallback if the direct link has permission issues -->
+                    <div class="hidden w-full h-full flex-col items-center justify-center p-8 text-center">
+                        <i data-lucide="image" class="w-16 h-16 text-zinc-700 mb-4"></i>
+                        <p class="text-zinc-500 mb-4">View our latest transformation on Google Share</p>
+                        <a href="https://share.google/KSn1d6tzCDeYGUwOF" target="_blank" class="px-6 py-2 bg-[#ff2c2c] text-white font-bold rounded">OPEN IMAGE</a>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="text-[#ff2c2c] mb-6"><i data-lucide="award" class="w-12 h-12"></i></div>
+                    <h3 class="text-3xl font-bold mb-4">Elite Progress</h3>
+                    <p class="text-xl text-gray-300 italic mb-8">"The environment at Iron Forge is unmatched. Training near the best made me become my best."</p>
+                    <p class="font-bold text-lg text-[#ff2c2c]">- Member Spotlight</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="membership" class="py-32 px-6 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold mb-6">Pricing <span class="text-[#ff2c2c]">Tiers</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Plan 1 -->
+                <div class="glass-card p-10 rounded-2xl text-center">
+                    <h3 class="text-xl font-bold mb-4">Essential</h3>
+                    <div class="text-5xl font-bold mb-6 text-[#ff2c2c]">1000</div>
+                    <p class="text-gray-400 mb-8">Full access to equipment and lockers.</p>
+                    <button class="w-full py-4 border border-white/20 hover:bg-white hover:text-black font-bold transition-all">JOIN NOW</button>
+                </div>
+                <!-- Plan 2 -->
+                <div class="glass-card p-10 rounded-2xl text-center border-[#ff2c2c] scale-105 shadow-2xl bg-[#151515]">
+                    <h3 class="text-xl font-bold mb-4">Elite Pro</h3>
+                    <div class="text-5xl font-bold mb-6 text-[#ff2c2c]">2500</div>
+                    <p class="text-gray-400 mb-8">Includes group classes and nutrition guide.</p>
+                    <button class="w-full py-4 bg-[#ff2c2c] hover:bg-red-700 font-bold transition-all">JOIN NOW</button>
+                </div>
+                <!-- Plan 3 -->
+                <div class="glass-card p-10 rounded-2xl text-center">
+                    <h3 class="text-xl font-bold mb-4">Titanium</h3>
+                    <div class="text-5xl font-bold mb-6 text-[#ff2c2c]">8000</div>
+                    <p class="text-gray-400 mb-8">24/7 VIP access and personal coaching.</p>
+                    <button class="w-full py-4 border border-white/20 hover:bg-white hover:text-black font-bold transition-all">JOIN NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-12 bg-black border-t border-white/5 text-center">
+        <div class="text-2xl font-bold heading-font italic mb-6">
+            <span class="text-white">IRON</span><span class="text-[#ff2c2c]">FORGE</span>
+        </div>
+        <p class="text-gray-700 text-xs tracking-widest">&copy; 2024 IRON FORGE GYM. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal animations
+        const sr = ScrollReveal({
+            origin: 'bottom',
+            distance: '30px',
+            duration: 800,
+            reset: false
+        });
+        sr.reveal('.reveal-hero', { origin: 'top' });
+        sr.reveal('.glass-card', { interval: 100 });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
